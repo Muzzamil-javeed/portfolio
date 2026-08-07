@@ -1,0 +1,49 @@
+'use client';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import Header from '@/components/Header';
+import Hero from '@/components/Hero';
+import About from '@/components/About';
+import Projects from '@/components/Projects';
+import Achievements from '@/components/Achievements';
+import Contact from '@/components/Contact';
+import Sidebar from '@/components/Sidebar';
+import LoadingScreen from '@/components/LoadingScreen';
+import Footer from '@/components/Footer';
+import CustomCursor from '@/components/CustomCursor';
+
+export default function Home() {
+  const [isLoading, setIsLoading] = useState(true);
+
+  return (
+    <>
+      <CustomCursor />
+      <AnimatePresence mode="wait">
+        {isLoading && (
+          <LoadingScreen onComplete={() => setIsLoading(false)} />
+        )}
+      </AnimatePresence>
+
+      {!isLoading && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5 }}
+        >
+          <Header />
+          <Sidebar />
+          <div className="md:pl-24">
+            <Hero />
+            <main className="flex-1 w-full flex flex-col">
+              <About />
+              <Projects />
+              <Achievements />
+              <Contact />
+            </main>
+            <Footer />
+          </div>
+        </motion.div>
+      )}
+    </>
+  );
+}
